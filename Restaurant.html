@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nalamaa Bite — Healthy, Sugar‑Free & Oil‑Free Bites</title>
+<meta name="description" content="Nalamaa Bite: Healthy, sugar‑free, oil‑free snacks and meals. Mini diet‑friendly dishes for a clean, fit lifestyle. Open 6:00 AM to 9:00 PM." />
+<meta name="theme-color" content="#5fbf86" />
+
+<style>
+  /* =========================
+     EARTHY MATCHA THEME ONLY
+     ========================= */
+  :root{
+    --bg: #0f1311;
+    --surface: #121a16;
+    --card: #15201a;
+    --text: #eef7f0;
+    --muted: #a7c0b0;
+    --brand: #5fbf86;     /* matcha */
+    --brand-2:#98d7a5;    /* mint */
+    --accent:#d9b36f;     /* toasted oat */
+    --danger:#e76f51;
+    --ok:#7ddc7a;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --radius: 18px;
+  }
+  :root.light{
+    --bg:#f6fbf7;
+    --surface:#ffffff;
+    --card:#f3fbf5;
+    --text:#0f2a20;
+    --muted:#446257;
+    --shadow: 0 10px 25px rgba(0,0,0,.08);
+  }
+
+  /* ============ BASE ============ */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans";
+    color:var(--text);
+    background:
+      radial-gradient(1200px 1200px at 80% -10%, color-mix(in oklab, var(--brand) 30%, transparent), transparent 60%),
+      radial-gradient(800px 800px at 10% 110%, color-mix(in oklab, var(--brand-2) 30%, transparent), transparent 60%),
+      var(--bg);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ============ NAVBAR ============ */
+  .nav{
+    position:sticky; top:0; z-index:60;
+    backdrop-filter: saturate(140%) blur(12px);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--card) 85%, transparent), color-mix(in oklab, var(--card) 60%, transparent));
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .nav .wrap{
+    max-width:1200px; margin:auto; display:flex; gap:12px; align-items:center; padding:12px 16px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; text-transform: uppercase; color:var(--text);
+  }
+  .brand-badge{
+    width:34px; height:34px; border-radius:12px;
+    background: conic-gradient(from 210deg, var(--brand), var(--brand-2));
+    display:grid; place-items:center; box-shadow: var(--shadow);
+  }
+  .brand-badge svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+  .nav-links{
+    display:flex; gap:4px; align-items:center;
+  }
+  .nav a{
+    color:var(--muted); text-decoration:none; font-weight:700; padding:10px 12px; border-radius:12px; display:inline-block;
+  }
+  .nav a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+  .spacer{flex:1}
+  .pill{
+    display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+    font-size:.9rem; border:1px solid rgba(255,255,255,.10); color:var(--muted);
+  }
+  .toggle{
+    appearance:none; width:46px; height:28px; border-radius:999px; position:relative; outline:none; cursor:pointer;
+    background:linear-gradient(180deg, color-mix(in oklab, var(--card) 70%, black), color-mix(in oklab, var(--card) 40%, black));
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .toggle:before{
+    content:""; position:absolute; width:20px; height:20px; border-radius:50%;
+    background:white; top:3px; left:4px; transition:.25s transform ease; box-shadow:0 4px 10px rgba(0,0,0,.25)
+  }
+  :root.light .toggle{background:linear-gradient(180deg, color-mix(in oklab, var(--surface) 80%, white), color-mix(in oklab, var(--card) 60%, white))}
+  :root.light .toggle:before{transform:translateX(18px)}
+
+  /* Mobile menu */
+  .hamburger{
+    display:none; width:42px; height:42px; border-radius:12px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.06); color:var(--text);
+    align-items:center; justify-content:center; cursor:pointer;
+  }
+  .hamburger svg{pointer-events:none}
+  .mobile-panel{
+    display:none; flex-direction:column; gap:6px; padding:10px 12px 14px;
+  }
+  .mobile-panel a{
+    padding:12px 14px; border-radius:12px; background:rgba(255,255,255,.06); color:var(--text);
+  }
+  .mobile-panel.show{display:flex; animation: dropdown .18s ease-out both}
+  @keyframes dropdown{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:translateY(0)}}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative; overflow:hidden; max-width:1200px; margin:18px auto; border-radius: calc(var(--radius) + 6px);
+    background:
+      radial-gradient(600px 200px at 80% 20%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 60%),
+      radial-gradient(600px 300px at 20% 90%, color-mix(in oklab, var(--brand) 25%, transparent), transparent 60%),
+      linear-gradient(135deg, var(--surface), var(--card));
+    display:grid; grid-template-columns: 1.2fr 1fr; gap:20px; min-height:520px; box-shadow: var(--shadow);
+  }
+  .hero .left{padding:36px 22px 24px}
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px;
+    background:color-mix(in oklab, var(--brand) 12%, transparent);
+    color:var(--brand-2); border:1px solid color-mix(in oklab, var(--brand-2) 40%, transparent); font-weight:700; letter-spacing:.3px;
+  }
+  h1{font-size: clamp(1.8rem, 6vw, 3.2rem); line-height:1.08; margin:12px 0 8px}
+  .subtitle{color:var(--muted); font-size: clamp(1rem, 1.6vw, 1.15rem)}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:14px 16px; border-radius:14px; font-weight:800; letter-spacing:.2px;
+    border:1px solid rgba(255,255,255,.10); text-decoration:none; color:var(--text);
+    transition: transform .12s ease, background .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform: translateY(-2px); box-shadow: 0 14px 28px rgba(0,0,0,.18)}
+  .btn.primary{background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#071e16}
+  .btn.ghost{background:rgba(255,255,255,.06)}
+  .hero .right{
+    position:relative; display:grid; place-items:center; isolation:isolate; overflow:hidden;
+  }
+  .hero-plate{
+    width:84%; aspect-ratio:1/1; border-radius:50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff, #f5fff9 30%, #eafff7 60%, #dff8f0 75%, #c9f2e6 100%);
+    box-shadow: inset 0 20px 60px rgba(0,0,0,.08), 0 30px 60px rgba(0,0,0,.25);
+    position:relative; transform: rotate(-6deg);
+    border: 8px solid rgba(255,255,255,.8);
+  }
+  .leaf, .carrot, .pea{position:absolute; filter: drop-shadow(0 10px 18px rgba(0,0,0,.25)); animation: float 6s ease-in-out infinite;}
+  @keyframes float {0%,100%{ transform: translateY(0) rotate(0) } 50%{ transform: translateY(-12px) rotate(3deg) }}
+  .leaf{ top:10%; left:6%; width:110px; animation-delay:.2s }
+  .carrot{ bottom:8%; right:3%; width:140px; animation-delay:.6s }
+  .pea{ top:56%; left:62%; width:90px; animation-delay:1s }
+
+  /* ============ SECTIONS ============ */
+  section{max-width:1200px; margin:56px auto; padding:0 16px}
+  .section-title{font-size: clamp(1.5rem, 5vw, 2.2rem); margin:0 0 12px; letter-spacing:.3px;}
+  .section-sub{color:var(--muted); margin:0 0 24px}
+
+  /* About / Motive */
+  .about{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:start;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 10%, transparent), color-mix(in oklab, var(--brand-2) 6%, transparent));
+    border:1px solid color-mix(in oklab, var(--brand) 30%, transparent); padding:20px; border-radius: var(--radius);
+  }
+  .about .points{display:grid; gap:10px}
+  .chip{display:inline-flex; gap:10px; align-items:center; padding:10px 12px; border-radius:12px;
+    background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); width:fit-content}
+  .about-plate{
+    background: radial-gradient(450px 180px at 90% 10%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 60%),
+                linear-gradient(135deg, var(--surface), var(--card));
+    border-radius: var(--radius); padding:18px; border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow)
+  }
+  .timing{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-radius:12px;
+    background: color-mix(in oklab, var(--brand) 18%, transparent); color:#063229;
+    border:1px solid color-mix(in oklab, var(--brand) 35%, transparent); font-weight:800;
+  }
+
+  /* Filters */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px}
+  .filter-btn{
+    padding:10px 14px; border-radius:999px; background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.10); color:var(--text); font-weight:800; cursor:pointer;
+  }
+  .filter-btn.active{background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#08221c}
+
+  /* ======== CAROUSEL (generic) ======== */
+  .carousel { position: relative; overflow: hidden; width: 100%; margin-top: 10px; }
+  .carousel-track {
+    display: flex;
+    gap: var(--gap, 14px);
+    will-change: transform;
+    transition: transform .35s ease;
+  }
+  .slide { flex: 0 0 calc(100% - 14px); } /* 1 per view on mobile */
+  .carousel-btn {
+    position: absolute; top: 45%; transform: translateY(-50%);
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.1);
+    color: var(--text);
+    width: 38px; height: 38px; border-radius: 50%;
+    font-size: 20px; cursor: pointer; backdrop-filter: blur(6px);
+  }
+  .carousel-btn:hover { background: rgba(255,255,255,.15); }
+  .carousel-btn.prev { left: 6px; }
+  .carousel-btn.next { right: 6px; }
+  .carousel-dots { margin-top: 12px; display: flex; justify-content: center; gap: 6px; }
+  .carousel-dots button {
+    width: 10px; height: 10px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,.3); cursor:pointer;
+  }
+  .carousel-dots button.active { background: var(--brand); }
+
+  /* Card, tiles reused inside slides */
+  .card{
+    background: linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:16px; position:relative;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; overflow:hidden;
+  }
+  .card:hover{transform: translateY(-4px); border-color: color-mix(in oklab, var(--brand) 45%, transparent); box-shadow: 0 16px 36px color-mix(in oklab, var(--brand) 20%, transparent)}
+  .tag{
+    position:absolute; top:12px; left:12px; font-size:.75rem; font-weight:800; letter-spacing:.3px; padding:6px 10px; border-radius:999px;
+    background:color-mix(in oklab, var(--brand) 20%, transparent); color:var(--brand-2); border:1px solid color-mix(in oklab, var(--brand) 40%, transparent)
+  }
+  .plate-img{
+    width:100%; aspect-ratio: 16/10; border-radius:12px; background:
+      radial-gradient(200px 80px at 80% 20%, color-mix(in oklab, var(--accent) 35%, transparent), transparent 60%),
+      linear-gradient(135deg, #ffffff, color-mix(in oklab, var(--brand-2) 12%, #f6fff9));
+    border:1px solid rgba(255,255,255,.12);
+  }
+  .row{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px}
+  .price{font-weight:900; color:var(--ok)}
+  .diet-badges{display:flex; gap:6px; flex-wrap:wrap}
+  .badge{font-size:.72rem; padding:6px 8px; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10)}
+  .badge.ok{background:color-mix(in oklab, var(--ok) 20%, transparent); border-color:color-mix(in oklab, var(--ok) 50%, transparent); color:#0c3b0b}
+  .badge.warn{background:color-mix(in oklab, var(--accent) 20%, transparent); border-color:color-mix(in oklab, var(--accent) 60%, transparent); color:#3b2a06}
+
+  .tile{
+    aspect-ratio:1/1; border-radius:12px; overflow:hidden; position:relative; cursor:pointer;
+    background: radial-gradient(180px 80px at 70% 20%, color-mix(in oklab, var(--brand) 35%, transparent), transparent 60%),
+                linear-gradient(135deg, #f7fff9, color-mix(in oklab, var(--brand-2) 25%, #ddfff2));
+    border:1px solid rgba(255,255,255,.12); transition: transform .15s ease, filter .2s ease;
+  }
+  .tile:hover{transform:scale(1.02); filter:saturate(1.1)}
+  .tile:after{content:""; position:absolute; inset:0; background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(0,0,0,.02) 6px 10px)}
+
+  /* Footer */
+  footer{
+    margin-top:56px; padding:20px 16px;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--card) 90%, black), color-mix(in oklab, var(--card) 98%, black));
+    border-top:1px solid rgba(255,255,255,.08); color:var(--muted)
+  }
+  .foot-wrap{max-width:1200px; margin:auto; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between}
+  .badges{display:flex; gap:10px; flex-wrap:wrap}
+  .time-pill{padding:8px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); color:var(--text); font-weight:800}
+
+  /* Utilities */
+  .sr{position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  .note{font-size:.95rem; color:var(--muted)}
+  .divider{height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent); margin:16px 0}
+  .emph{color:var(--brand-2); font-weight:800}
+
+  /* Floating action: Back to top */
+  .backtop{
+    position:fixed; right:16px; bottom:80px; width:44px; height:44px; border-radius:50%;
+    display:grid; place-items:center; color:#05251f; cursor:pointer; z-index:70;
+    background:linear-gradient(135deg, var(--brand), var(--brand-2)); border:1px solid rgba(0,0,0,.05); box-shadow: var(--shadow);
+    transform: translateY(80px); transition: transform .2s ease, opacity .2s ease; opacity:0;
+  }
+  .backtop.show{transform: translateY(0); opacity:1}
+
+  /* Sticky bottom CTA for mobile */
+  .sticky-cta{
+    position:fixed; left:12px; right:12px; bottom:12px; z-index:65; display:none;
+  }
+  .sticky-cta .btn{
+    width:100%; justify-content:center; padding:14px 18px; font-size:1rem;
+    box-shadow: 0 10px 24px color-mix(in oklab, var(--brand) 25%, transparent);
+  }
+
+  /* ============ RESPONSIVE (Mobile-first polish) ============ */
+  @media (min-width: 700px){
+    .slide { flex: 0 0 calc(50% - 14px); } /* 2 per view on tablets */
+  }
+  @media (min-width: 1024px){
+    .hero{grid-template-columns:1fr 1fr}
+    .slide { flex: 0 0 calc(33.333% - 14px); } /* 3 per view on desktop */
+  }
+  @media (max-width: 640px){
+    .nav .wrap{padding:10px 12px}
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .hero{margin:12px auto; min-height:auto}
+    .hero .left{padding:20px 14px}
+    .hero .right{padding:10px 0 20px}
+    .hero-plate{width:76%; border-width:6px}
+    .kicker{font-size:.9rem}
+    h1{font-size: clamp(1.6rem, 8vw, 2.2rem)}
+    .subtitle{font-size:1rem}
+    .cta-row .btn{flex:1}
+    section{margin:42px auto; padding:0 12px}
+    .about{padding:14px; gap:12px; grid-template-columns:1fr}
+    .chip{padding:8px 10px}
+    .filters{gap:8px}
+    .filter-btn{padding:10px 12px}
+    .sticky-cta{display:block}
+    .backtop{bottom:20px}
+  }
+</style>
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap">
+      <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </button>
+
+      <div class="brand" aria-label="Nalamaa Bite">
+        <span class="brand-badge" aria-hidden="true">
+          <!-- Minimal fork & leaf emblem -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#05251f" xmlns="http://www.w3.org/2000/svg" role="img">
+            <path fill="#05251f" d="M6 2c.552 0 1 .448 1 1v6.5A2.5 2.5 0 1 1 4 9.5V3c0-.552.448-1 1-1h1Zm10.6 2.2c2.4-1.3 4.8-.7 5.4-.1.2.2.2.5 0 .7-1.7 1.7-4.9 3.6-7.5 3.5-.4 2.6-2.2 5.7-3.8 7.3l-3.2 3.2a2 2 0 1 1-2.8-2.8l3.2-3.2c1.6-1.6 4.7-3.4 7.3-3.8-.1-2.6 1.8-5.8 3.4-7.6.2-.2.5-.2.7-.1Z"/>
+          </svg>
+        </span>
+        <span>Nalamaa Bite</span>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="nav-links" role="menubar">
+        <a href="#about" role="menuitem">About</a>
+        <a href="#menu" role="menuitem">Menu</a>
+        <a href="#timings" role="menuitem">Timings</a>
+        <a href="#gallery" role="menuitem">Gallery</a>
+        <a href="#contact" role="menuitem">Contact</a>
+      </div>
+
+      <span class="pill" title="Toggle light/dark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64 13.64A9 9 0 1 1 10.36 2.36 7 7 0 1 0 21.64 13.64z"/></svg>
+        <input id="themeToggle" class="toggle" type="checkbox" aria-label="Toggle light theme"/>
+      </span>
+    </div>
+
+    <!-- Mobile panel -->
+    <div id="mobilePanel" class="mobile-panel" aria-label="Mobile navigation">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#timings">Timings</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="home">
+    <div class="left">
+      <span class="kicker">💚 Clean Eating • Daily</span>
+      <h1>Nalamaa Bite — Healthy, Sugar‑Free & Oil‑Free</h1>
+      <p class="subtitle">
+        We craft <strong>mini diet‑friendly dishes</strong> for people who want to stay fit, maintain a healthy lifestyle, and eat clean every day.
+        Thoughtfully portioned. Naturally flavorful. <span class="emph">Always wholesome.</span>
+      </p>
+
+      <div class="cta-row">
+        <a href="#menu" class="btn primary">View Signature Menu</a>
+        <a href="#contact" class="btn ghost">Visit Us</a>
+      </div>
+
+      <div class="divider"></div>
+      <p class="note">Open <strong>6:00 AM</strong> – <strong>9:00 PM</strong> • Freshly prepared in small batches • No refined sugar • No deep frying</p>
+    </div>
+
+    <div class="right">
+      <div class="hero-plate" aria-hidden="true">
+        <!-- Decorative floating veggies -->
+        <svg class="leaf" viewBox="0 0 120 120">
+          <defs><linearGradient id="gLeaf" x1="0" x2="1"><stop stop-color="var(--brand)"/><stop offset="1" stop-color="var(--brand-2)"/></linearGradient></defs>
+          <path d="M60 10c28 8 44 28 44 46S86 106 60 110 14 92 14 66 32 18 60 10Z" fill="url(#gLeaf)"/>
+          <path d="M60 18c-2 24-2 48 0 72" stroke="#0b4f41" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+        <svg class="carrot" viewBox="0 0 160 160">
+          <defs><linearGradient id="gCarrot" x1="0" x2="1"><stop stop-color="var(--accent)"/><stop offset="1" stop-color="var(--brand)"/></linearGradient></defs>
+          <path d="M80 20c30 10 44 18 44 26s-14 20-44 30S18 98 18 90 50 30 80 20Z" fill="url(#gCarrot)"/>
+          <path d="M84 16c8 8 12 12 18 18" stroke="#0b4f41" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <svg class="pea" viewBox="0 0 120 120">
+          <defs><radialGradient id="gPea"><stop stop-color="#b5ff9b"/><stop offset="1" stop-color="var(--brand)"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="36" fill="url(#gPea)"/>
+          <circle cx="46" cy="54" r="8" fill="#eafff2"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ABOUT / MOTIVE ================= -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="about">
+      <div>
+        <h2 class="section-title" id="about-title">Our Motive</h2>
+        <p class="section-sub">
+          To provide <strong>healthy, sugar‑free, and oil‑free</strong> snacks and meals.
+          We focus on <strong>mini diet‑friendly dishes</strong> designed for people who want to stay fit, maintain a healthy lifestyle, and eat clean every day.
+        </p>
+        <div class="points">
+          <span class="chip">✅ No refined sugar — natural sweeteners only</span>
+          <span class="chip">✅ Oil‑free techniques — baked, steamed, air‑fried</span>
+          <span class="chip">✅ Portion‑controlled, macro‑aware plates</span>
+          <span class="chip">✅ Fresh, local, seasonal ingredients</span>
+        </div>
+      </div>
+      <div class="about-plate">
+        <div class="timing" id="timings">
+          <span>🕒 Today’s Serving Window</span>
+          <span><strong>6:00 AM</strong> — <strong>9:00 PM</strong></span>
+        </div>
+        <div class="divider"></div>
+        <p class="note">
+          Tip: Pre‑order your breakfast bowls by 9 PM the previous night for priority pickup.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MENU (CAROUSEL) ================= -->
+  <section id="menu" aria-labelledby="menu-title">
+    <h2 class="section-title" id="menu-title">Signature Mini Plates</h2>
+    <p class="section-sub">Filter by preference. All items are <strong>sugar‑free</strong> & <strong>oil‑free</strong> by default.</p>
+
+    <div class="filters" role="tablist" aria-label="Menu filters">
+      <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="filter-btn" data-filter="high-protein" role="tab">High Protein</button>
+      <button class="filter-btn" data-filter="low-carb" role="tab">Low Carb</button>
+      <button class="filter-btn" data-filter="vegan" role="tab">Vegan</button>
+      <button class="filter-btn" data-filter="gluten-free" role="tab">Gluten‑Free</button>
+    </div>
+
+    <div class="carousel" id="menuCarousel">
+      <div class="carousel-track">
+        <!-- Slide 1 -->
+        <article class="slide card" data-tags="high-protein gluten-free">
+          <span class="tag">Best Seller</span>
+          <div class="plate-img" role="img" aria-label="Sprouted moong salad bowl with veggies"></div>
+          <h3>Sprouted Moong Power Bowl</h3>
+          <p class="note">Sprouted moong, cucumber, cherry tomatoes, lemon‑pepper dressing.</p>
+          <div class="row">
+            <div class="diet-badges">
+              <span class="badge ok">High‑Protein</span>
+              <span class="badge">Oil‑Free</span>
+              <span class="badge">Sugar‑Free</span>
+              <span class="badge">Gluten‑Free</span>
+            </div>
+            <div class="price">₹119</div>
+          </div>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="slide card" data-tags="vegan low-carb gluten-free">
+          <div class="plate-img" role="img" aria-label="Zoodles with basil and seeds"></div>
+          <h3>Zoodles & Basil Seeds</h3>
+          <p class="note">Zucchini noodles, basil, roasted seeds, herbed citrus.</p>
+          <div class="row">
+            <div class="diet-badges">
+              <span class="badge">Low‑Carb</span>
+              <span class="badge">Oil‑Free</span>
+              <span class="badge">Vegan</span>
+              <span class="badge">Gluten‑Free</span>
+            </div>
+            <div class="price">₹129</div>
+          </div>
+        </article>
+
+        <!-- Slide 3 -->
+        <article class="slide card" data-tags="vegan gluten-free">
+          <div class="plate-img" role="img" aria-label="Millet pongal with pepper and ghee‑free"></div>
+          <h3>Little Millet Pongal</h3>
+          <p class="note">Comfort bowl: little millet, pepper, ginger; <em>no ghee, no oil</em>.</p>
+          <div class="row">
+            <div class="diet-badges">
+              <span class="badge">Millet</span>
+              <span class="badge">Vegan</span>
+              <span class="badge">Gluten‑Free</span>
+            </div>
+            <div class="price">₹99</div>
+          </div>
+        </article>
+
+        <!-- Slide 4 -->
+        <article class="slide card" data-tags="high-protein low-carb">
+          <div class="plate-img" role="img" aria-label="Grilled tofu with herbs"></div>
+          <h3>Herbed Tofu Bites</h3>
+          <p class="note">Air‑fried tofu with mixed herbs & tangy mint dip.</p>
+          <div class="row">
+            <div class="diet-badges">
+              <span class="badge ok">High‑Protein</span>
+              <span class="badge">Oil‑Free</span>
+              <span class="badge">Low‑Carb</span>
+            </div>
+            <div class="price">₹139</div>
+          </div>
+        </article>
+
+        <!-- Slide 5 -->
+        <article class="slide card" data-tags="vegan gluten-free low-carb">
+          <div class="plate-img" role="img" aria-label="Steamed veggie momos"></div>
+          <h3>Steamed Veggie Momos</h3>
+          <p class="note">Whole‑grain wrapper, mixed veggies, spicy tomato dip.</p>
+          <div class="row">
+            <div class="diet-badges">
+              <span class="badge">Oil‑Free</span><span class="badge">Vegan</span><span class="badge">Low‑Carb</span>
+            </div>
+            <div class="price">₹109</div>
+          </div>
+        </article>
+
+        <!-- Slide 6 -->
+        <article class="slide card" data-tags="gluten-free">
+          <div class="plate-img" role="img" aria-label="Curd bowl with seeds and fruits, no sugar"></div>
+          <h3>Probiotic Bowl</h3>
+          <p class="note">Homemade curd, seasonal fruit, chia & flax; <strong>no added sugar</strong>.</p>
+          <div class="row">
+            <div class="diet-badges">
+              <span class="badge">Sugar‑Free</span><span class="badge warn">Dairy</span><span class="badge">Gluten‑Free</span>
+            </div>
+            <div class="price">₹119</div>
+          </div>
+        </article>
+      </div>
+      <button class="carousel-btn prev" aria-label="Previous">❮</button>
+      <button class="carousel-btn next" aria-label="Next">❯</button>
+      <div class="carousel-dots" aria-label="Slides navigation"></div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section aria-labelledby="test-title">
+    <h2 class="section-title" id="test-title">Loved by Clean Eaters</h2>
+    <p class="section-sub">Real words from regulars who chose clean over greasy.</p>
+    <div class="carousel" id="testimonialsCarousel">
+      <div class="carousel-track">
+        <div class="slide card">
+          <p class="quote">“Perfect portions and no sugar crash. The millet pongal is my go‑to.”</p>
+          <p class="stars">★★★★★</p>
+          <p class="note">— Priya, Fitness Coach</p>
+        </div>
+        <div class="slide card">
+          <p class="quote">“Hard to believe it’s oil‑free. Flavorful and light. Love the tofu bites.”</p>
+          <p class="stars">★★★★★</p>
+          <p class="note">— Arjun, Runner</p>
+        </div>
+        <div class="slide card">
+          <p class="quote">“Clean, quick, and consistent. Sprouted moong bowl is a powerhouse.”</p>
+          <p class="stars">★★★★★</p>
+          <p class="note">— Meera, Working Mom</p>
+        </div>
+      </div>
+      <button class="carousel-btn prev" aria-label="Previous">❮</button>
+      <button class="carousel-btn next" aria-label="Next">❯</button>
+      <div class="carousel-dots" aria-label="Slides navigation"></div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY (CAROUSEL) ================= -->
+  <section id="gallery" aria-labelledby="gallery-title">
+    <h2 class="section-title" id="gallery-title">Fresh • Colorful • Real</h2>
+    <p class="section-sub">Swipe through our minimal plates. No stock photos—vibes only.</p>
+
+    <div class="carousel" id="galleryCarousel">
+      <div class="carousel-track">
+        <div class="slide tile" title="Greens"></div>
+        <div class="slide tile" title="Veggies"></div>
+        <div class="slide tile" title="Millets"></div>
+        <div class="slide tile" title="Tofu"></div>
+        <div class="slide tile" title="Bowls"></div>
+        <div class="slide tile" title="Fruits"></div>
+        <div class="slide tile" title="Colors"></div>
+        <div class="slide tile" title="Seeds"></div>
+        <div class="slide tile" title="Plates"></div>
+      </div>
+      <button class="carousel-btn prev" aria-label="Previous">❮</button>
+      <button class="carousel-btn next" aria-label="Next">❯</button>
+      <div class="carousel-dots" aria-label="Slides navigation"></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" aria-labelledby="contact-title">
+      <div class="card">
+        <h2>Visit Us</h2>
+        <p class="note">Nalamaa Bite • Healthy Snack Bar</p>
+        <div class="divider"></div>
+        <p class="note">Timings: <strong>6:00 AM — 9:00 PM</strong> (All days)</p>
+        <p class="note">Focus: <strong>sugar‑free</strong>, <strong>oil‑free</strong>, <strong>mini diet‑friendly</strong> dishes</p>
+        <div class="badges" style="margin-top:10px">
+          <span class="time-pill">🧁 Sugar‑Free</span>
+          <span class="time-pill">🥗 Oil‑Free</span>
+          <span class="time-pill">🥣 Mini Plates</span>
+          <span class="time-pill">🌾 Millet‑Friendly</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="foot-wrap">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#05251f" xmlns="http://www.w3.org/2000/svg"><path d="M6 2c.552 0 1 .448 1 1v6.5A2.5 2.5 0 1 1 4 9.5V3c0-.552.448-1 1-1h1Zm10.6 2.2c2.4-1.3 4.8-.7 5.4-.1.2.2.2.5 0 .7-1.7 1.7-4.9 3.6-7.5 3.5-.4 2.6-2.2 5.7-3.8 7.3l-3.2 3.2a2 2 0 1 1-2.8-2.8l3.2-3.2c1.6-1.6 4.7-3.4 7.3-3.8-.1-2.6 1.8-5.8 3.4-7.6.2-.2.5-.2.7-.1Z"/></svg>
+        </span>
+        <span>Nalamaa Bite</span>
+      </div>
+      <div class="badges">
+        <span class="pill">Eat Clean • Feel Light • Daily</span>
+        <span class="pill">Open 6:00 AM — 9:00 PM</span>
+      </div>
+      <small>© <span id="year"></span> Nalamaa Bite. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <button id="backtop" class="backtop" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+  // ===== Theme Toggle (remember preference) =====
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const savedMode = localStorage.getItem('nalamaa-mode'); // 'light' | 'dark'
+  if(savedMode === 'light'){ root.classList.add('light'); themeToggle.checked = true; }
+  themeToggle.addEventListener('change', () => {
+    root.classList.toggle('light');
+    localStorage.setItem('nalamaa-mode', root.classList.contains('light') ? 'light' : 'dark');
+    // Update address bar color on mobile
+    const meta = document.querySelector('meta[name="theme-color"]');
+    meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--brand').trim());
+  });
+
+  // ===== Mobile hamburger =====
+  const hamburger = document.getElementById('hamburger');
+  const mobilePanel = document.getElementById('mobilePanel');
+  hamburger.addEventListener('click', ()=>{
+    const open = mobilePanel.classList.toggle('show');
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // Close mobile menu on link click
+  mobilePanel.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=> {
+      mobilePanel.classList.remove('show');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ===== Smooth scroll for all # links =====
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const href = a.getAttribute('href');
+      if(!href || href === '#') return;
+      const id = href.slice(1);
+      const el = document.getElementById(id);
+      if(el){
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, '', '#'+id);
+      }
+    });
+  });
+
+  // ===== Back to top visibility =====
+  const back = document.getElementById('backtop');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 400){ back.classList.add('show'); } else { back.classList.remove('show'); }
+  });
+  back.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  // ===== Dynamic year =====
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===== GENERIC CAROUSEL (arrows + dots + swipe + responsive) =====
+  function makeCarousel(id, {auto=false, interval=0} = {}) {
+    const carousel = document.getElementById(id);
+    if(!carousel) return;
+    const track = carousel.querySelector('.carousel-track');
+    const prev = carousel.querySelector('.prev');
+    const next = carousel.querySelector('.next');
+    const dotsWrap = carousel.querySelector('.carousel-dots');
+
+    let slides = Array.from(track.children).filter(el => el.style.display !== 'none');
+    let index = 0;
+    let gap = 14;
+    const readGap = () => {
+      const g = getComputedStyle(track).gap || getComputedStyle(track)['column-gap'] || '14px';
+      gap = parseFloat(g) || 14;
+    };
+    readGap();
+
+    const slideSize = () => {
+      // width of first visible slide + gap
+      const first = slides.find(s => s.style.display !== 'none');
+      if(!first) return 0;
+      const w = first.getBoundingClientRect().width;
+      return w + gap;
+    };
+
+    const visibleCount = () => {
+      const s = slides[0];
+      if(!s) return 1;
+      const w = s.getBoundingClientRect().width;
+      const cont = carousel.getBoundingClientRect().width;
+      return Math.max(1, Math.round((cont + gap) / (w + gap)));
+    };
+
+    const buildDots = () => {
+      dotsWrap.innerHTML = '';
+      const totalPages = Math.max(1, slides.length - visibleCount() + 1);
+      for(let i=0;i<totalPages;i++){
+        const b = document.createElement('button');
+        if(i===0) b.classList.add('active');
+        b.addEventListener('click', ()=> { index = i; update(); });
+        dotsWrap.appendChild(b);
+      }
+    };
+
+    const clampIndex = () => {
+      const max = Math.max(0, slides.length - visibleCount());
+      if(index > max) index = 0;
+      if(index < 0) index = max;
+    };
+
+    const update = () => {
+      slides = Array.from(track.children).filter(el => el.style.display !== 'none');
+      readGap();
+      clampIndex();
+      const size = slideSize();
+      track.style.transform = `translateX(-${index * size}px)`;
+      // dots
+      const totalPages = Math.max(1, slides.length - visibleCount() + 1);
+      const dots = dotsWrap.querySelectorAll('button');
+      if(dots.length !== totalPages) buildDots();
+      dotsWrap.querySelectorAll('button').forEach((d,i)=> d.classList.toggle('active', i===index));
+    };
+
+    prev?.addEventListener('click', ()=>{ index--; update(); });
+    next?.addEventListener('click', ()=>{ index++; update(); });
+
+    // Swipe
+    let startX=0, currentX=0, dragging=false, startTransform=0;
+    const onTouchStart = (e)=>{
+      dragging = true;
+      startX = e.touches ? e.touches[0].clientX : e.clientX;
+      const m = track.style.transform.match(/-?[\d.]+/);
+      startTransform = m ? parseFloat(m[0]) : 0;
+      track.style.transition = 'none';
+    };
+    const onTouchMove = (e)=>{
+      if(!dragging) return;
+      currentX = e.touches ? e.touches[0].clientX : e.clientX;
+      const dx = currentX - startX;
+      track.style.transform = `translateX(${startTransform + dx}px)`;
+    };
+    const onTouchEnd = ()=>{
+      if(!dragging) return;
+      dragging = false;
+      track.style.transition = 'transform .35s ease';
+      const dx = (currentX || startX) - startX;
+      const threshold = 40;
+      if(dx < -threshold) index++;
+      else if(dx > threshold) index--;
+      update();
+      startX = currentX = 0;
+    };
+    track.addEventListener('touchstart', onTouchStart, {passive:true});
+    track.addEventListener('touchmove', onTouchMove, {passive:true});
+    track.addEventListener('touchend', onTouchEnd);
+    track.addEventListener('mousedown', (e)=>{ e.preventDefault(); onTouchStart(e); });
+    window.addEventListener('mousemove', onTouchMove);
+    window.addEventListener('mouseup', onTouchEnd);
+
+    // Resize
+    window.addEventListener('resize', ()=> { update(); });
+
+    // Auto-play (optional)
+    let timer=null;
+    const startAuto = ()=>{
+      if(!auto || interval<=0) return;
+      stopAuto();
+      timer = setInterval(()=>{ index++; update(); }, interval);
+    };
+    const stopAuto = ()=> timer && clearInterval(timer);
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+
+    buildDots();
+    update();
+    startAuto();
+
+    // Expose a small API for external triggers (filters)
+    return { rebuild: update, goTo: (i)=>{ index=i; update(); } };
+  }
+
+  // Create carousels
+  const menuCarouselAPI = makeCarousel('menuCarousel');
+  makeCarousel('testimonialsCarousel', {auto:true, interval:4000});
+  makeCarousel('galleryCarousel', {auto:true, interval:3500});
+
+  // ===== Menu filter (works with carousel) =====
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const menuTrack = document.querySelector('#menuCarousel .carousel-track');
+  const menuSlides = Array.from(menuTrack.children);
+  filterButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterButtons.forEach(b=>{b.classList.remove('active'); b.setAttribute('aria-selected','false');});
+      btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+      const tag = btn.dataset.filter;
+      // Show/hide slides
+      menuSlides.forEach(slide=>{
+        const show = (tag==='all' || (slide.dataset.tags||'').includes(tag));
+        slide.style.display = show ? '' : 'none';
+      });
+      // Rebuild carousel (recompute widths & dots)
+      menuCarouselAPI?.rebuild();
+    });
+  });
+
+  // ===== Simple scroll reveal =====
+  const reveal = (selector) => {
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.animate(
+            [{opacity:0, transform:'translateY(18px)'}, {opacity:1, transform:'translateY(0)'}],
+            {duration:450, easing:'cubic-bezier(.2,.7,.2,1)', fill:'forwards'}
+          );
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {threshold: .12});
+    document.querySelectorAll(selector).forEach(el=>obs.observe(el));
+  };
+  reveal('.card, .tile, .about, .hero .left, .hero .right, .filters');
+
+  // ===== Dummy contact form (front-end only) =====
+  const f = document.getElementById('contactForm');
+  const success = document.getElementById('success');
+  f.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = (document.getElementById('name').value||'').trim();
+    const phone = (document.getElementById('phone').value||'').trim();
+    if(!name || !phone){
+      alert('Please enter your name and phone number.');
+      return;
+    }
+    success.style.display='block';
+    f.reset();
+    // Auto-hide success after 5s
+    setTimeout(()=> success.style.display='none', 5000);
+  });
+
+  // ===== Accessibility: keyboard focus visible =====
+  let mouseDown = false;
+  document.addEventListener('mousedown', ()=> mouseDown = true);
+  document.addEventListener('keydown', ()=> mouseDown = false);
+  document.addEventListener('focusin', (e)=>{
+    if(mouseDown) e.target.style.outline='none';
+    else e.target.style.outline='2px solid var(--brand-2)';
+  });
+</script>
+</body>
+</html>
